@@ -1,0 +1,13 @@
+<div class="profile-dropdown">
+  <ng-container *ngIf="auth.isLoggedIn$ | async; else guestView">
+    <h4>Dobrodošao, {{ (auth.getUser()?.username) }}</h4>
+    <button (click)="editProfile()">⚙️ Podesavanja</button>
+    <button (click)="viewHistory()">🕓 Kupovine</button>
+    <button (click)="logout()">🚪 Odjavi se</button>
+  </ng-container>
+
+  <ng-template #guestView>
+    <p>Niste prijavljeni.</p>
+    <button (click)="goToLogin()">🔐 Uloguj se / Registruj se</button>
+  </ng-template>
+</div>

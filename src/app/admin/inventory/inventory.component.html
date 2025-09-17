@@ -1,0 +1,78 @@
+<h2>Inventory</h2>
+<button (click)="openModal()">Dodaj novi proizvod</button>
+
+<mat-form-field appearance="outline">
+  <mat-label>Filtriraj po kategoriji</mat-label>
+  <mat-select [(ngModel)]="selectedCategory" (selectionChange)="filterByCategory()">
+    <mat-option *ngFor="let category of categories" [value]="category">{{ category }}</mat-option>
+  </mat-select>
+</mat-form-field>
+
+<mat-form-field appearance="outline">
+  <mat-label>Pretrazuj po ID</mat-label>
+  <input matInput [(ngModel)]="searchTerm" (input)="filterBySearch()" />
+</mat-form-field>
+
+<mat-table [dataSource]="filteredProducts" class="mat-elevation-z8">
+  <ng-container matColumnDef="name">
+    <mat-header-cell *matHeaderCellDef>Naziv</mat-header-cell>
+    <mat-cell *matCellDef="let product">{{ product.name }}</mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="price">
+    <mat-header-cell *matHeaderCellDef>Cena</mat-header-cell>
+    <mat-cell *matCellDef="let product">{{ product.price | currency }}</mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="stock">
+    <mat-header-cell *matHeaderCellDef>Na stanju</mat-header-cell>
+    <mat-cell *matCellDef="let product">{{ product.stock }}</mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="available">
+    <mat-header-cell *matHeaderCellDef>Dostupno</mat-header-cell>
+    <mat-cell *matCellDef="let product">{{ product.stock > 0 ? 'Yes' : 'No' }}</mat-cell>
+
+  </ng-container>
+
+  <ng-container matColumnDef="actions">
+    <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+    <mat-cell *matCellDef="let product">
+      <button mat-icon-button color="primary" (click)="editProduct(product)">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button color="warn" (click)="deleteProduct(product.productId)">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </mat-cell>
+  </ng-container>
+
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+</mat-table>
+
+
+
+<div class="modal-backdrop" *ngIf="editingProduct" (click)="closeModal()">
+  <div class="modal-window" (click)="$event.stopPropagation()">
+    <h3>{{ editingProduct.productId ? 'Edit Product' : 'Add Product' }}</h3>
+
+    <form>
+      <input [(ngModel)]="editingProduct.name" placeholder="Name" name="name" />
+      <input [(ngModel)]="editingProduct.imageUrl" placeholder="Image URL" name="imageUrl" />
+      <textarea [(ngModel)]="editingProduct.description" placeholder="Description" name="description"></textarea>
+      <input type="number" [(ngModel)]="editingProduct.price" placeholder="Price" name="price" />
+      <input type="number" [(ngModel)]="editingProduct.stock" placeholder="Quantity" name="quantity" />
+      <label>
+        <p>Available: {{ editingProduct.stock > 0 ? 'Yes' : 'No' }}</p>
+        Available
+      </label>
+
+      <div class="confirm-prompt">
+        <p>Da li zelite da sacuvate izmene?</p>
+        <button type="button" (click)="confirmSave()">Da</button>
+        <button type="button" (click)="closeModal()">Ne</button>
+      </div>
+    </form>
+  </div>
+</div>

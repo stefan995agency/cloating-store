@@ -1,0 +1,56 @@
+<div class="auth-container">
+  <h2>Login</h2>
+
+  <form [formGroup]="loginForm" (ngSubmit)="submit()" class="auth-form">
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="you@example.com"
+      />
+      <div
+        class="form-error"
+        *ngIf="
+          loginForm.get('email')?.invalid &&
+          loginForm.get('email')?.touched
+        "
+      >
+        Potreban je validan email.
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        id="password"
+        type="password"
+        formControlName="password"
+        placeholder="••••••••"
+      />
+      <div
+        class="form-error"
+        *ngIf="
+          loginForm.get('password')?.invalid &&
+          loginForm.get('password')?.touched
+        "
+      >
+        Lozika mora da ima najmanje 6 karaktera.
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="auth-button"
+      [disabled]="loginForm.invalid"
+    >
+      Login
+    </button>
+  </form>
+
+  <div class="auth-redirect">
+    Nemate nalog, registujte se?
+    <a routerLink="/register">Registruj se</a>
+  </div>
+</div>

@@ -1,0 +1,16 @@
+<div class="admin-container">
+  <aside class="admin-sidebar">
+    <h2 class="admin-title">Admin Panel</h2>
+    <nav>
+      <ul>
+        <li><a routerLink="orders" routerLinkActive="active">Porucbine</a></li>
+        <li><a routerLink="inventory" routerLinkActive="active">Inventar</a></li>
+        <li><a routerLink="analytics" routerLinkActive="active">Analitika</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="admin-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

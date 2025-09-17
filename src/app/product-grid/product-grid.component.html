@@ -1,0 +1,53 @@
+<div class="grid-controls">
+  <button (click)="setColumns(3)">3 Columns</button>
+  <button (click)="setColumns(4)">4 Columns</button>
+</div>
+
+<div *ngIf="isFilterActiveAndEmpty" class="not-found">
+  <h2>404 — Not Found</h2>
+  <p>Ni jedan proizvod ne odgovara Vasoj pretrazi.</p>
+  <!-- TO DO -->
+  <!-- Treba da se implementira da prikazuje slicne proizvode po kategoriji -->
+
+</div>
+
+<div *ngIf="!isFilterActiveAndEmpty" class="product-grid" [ngClass]="'cols-' + columns">
+</div>
+<div class="product-grid" [ngClass]="'cols-' + columns">
+  <div
+    class="product-card"
+    *ngFor="let product of paginatedProducts"
+    (click)="selectProduct(product)"
+  >
+    <div class="image-wrapper">
+      <img [src]="'http://localhost:8080/' + product.imageUrl" [alt]="product.name" />
+
+
+    </div>
+    <h3>{{ product.name }}</h3>
+    <p>{{ product.price + ' RSD' }}</p>
+  </div>
+</div>
+
+<div class="pagination">
+  <button
+    *ngFor="let page of [].constructor(totalPages()); let i = index"
+    (click)="currentPage = i + 1"
+    [class.active]="currentPage === i + 1"
+  >
+    {{ i + 1 }}
+  </button>
+</div>
+<div class="modal-backdrop" *ngIf="selectedProduct" (click)="closeModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <img [src]="'http://localhost:8080/' + selectedProduct.imageUrl" width="40"  />
+    <h2>{{ selectedProduct.name }}</h2>
+    <p>{{ selectedProduct.description }}</p>
+    <div class="size">
+      <span *ngFor="let size of selectedProduct.size">{{ size }}</span>
+    </div>
+    <button class="add-to-cart"(click)="addToCart(selectedProduct)">Dodaj u korpu</button>
+    <button class="close-btn" (click)="closeModal()">Zatvori</button>
+  </div>
+</div>
+

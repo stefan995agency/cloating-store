@@ -1,0 +1,54 @@
+<!--<nav class="category-bar">-->
+<!--  <ul>-->
+<!--    <li *ngFor="let category of categories" class="category-item">-->
+<!--      <span>{{ category.name }}</span>-->
+<!--      <ul class="subcategory-dropdown" *ngIf="category.subcategories?.length">-->
+<!--        <li *ngFor="let sub of category.subcategories">-->
+<!--          <a [routerLink]="['/category', sub.slug]">{{ sub.name }}</a>-->
+<!--        </li>-->
+<!--      </ul>-->
+<!--    </li>-->
+<!--  </ul>-->
+<!--</nav>-->
+<nav class="category-bar">
+  <ul>
+    <li class="category-item">
+      <span>Muskarci</span>
+      <ul class="subcategory-dropdown">
+        <li><a routerLink="/category/men/shirts">Kosulje</a></li>
+        <li><a routerLink="/category/men/t-shirts">Majce</a></li>
+        <li><a routerLink="/category/men/polo">Polo majce</a></li>
+        <li><a routerLink="/category/men/pants">Pantalone</a></li>
+
+      </ul>
+    </li>
+    <li class="category-item">
+      <span>Zene</span>
+      <ul class="subcategory-dropdown">
+        <li><a routerLink="/category/women/dresses">Haljine</a></li>
+        <li><a routerLink="/category/women/shits">Kosulje</a></li>
+        <li><a routerLink="/category/women/t-shits">Majce</a></li>
+        <li><a routerLink="/category/women/pants">Pantalone</a></li>
+        <li><a routerLink="/category/women/skirts">Suknje</a></li>
+      </ul>
+    </li>
+    <li class="category-item">
+      <span>Deca</span>
+      <ul class="subcategory-dropdown">
+        <li><a routerLink="/category/kids/boys">Decaci</a></li>
+        <li><a routerLink="/category/kids/girls"></a>Devojcice</li>
+        <li><a routerLink="/category/kids/infants">Sve za bebe</a></li>
+      </ul>
+    </li>
+    <li class="category-item">
+      <span>Aksesoar</span>
+      <ul class="subcategory-dropdown">
+        <li><a routerLink="/category/accessories/belts">Kaisevi</a></li>
+        <li><a routerLink="/category/accessories/headwear">Kape</a></li>
+        <li><a routerLink="/category/accessories/bags">Torbe</a></li>
+        <li><a routerLink="/category/accessories/wallets">Novcanici</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav>
+

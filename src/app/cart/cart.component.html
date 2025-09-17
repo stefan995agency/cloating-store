@@ -1,0 +1,31 @@
+<div class="cart-backdrop" (click)="close()">
+  <div class="cart-window" (click)="$event.stopPropagation()">
+    <h2>Your Cart</h2>
+
+    <div *ngIf="cartService.getItems().length === 0">
+      <p>🛒 Vasa korpa je prazna.</p>
+    </div>
+
+    <div *ngFor="let item of cartService.getItems()" class="cart-item">
+      <img [src]="'http://localhost:8080/' + item.product.imageUrl" width="40" height="40" />
+      <div class="details">
+        <p><strong>{{ item.product.name }}</strong></p>
+        <p>ID: {{ item.product.productId }}</p>
+        <p>Price: {{ item.product.price }} RSD</p>
+      </div>
+      <div class="quantity-controls">
+        <button (click)="cartService.updateQuantity(item.product.productId, -1)">−</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="cartService.updateQuantity(item.product.productId, 1)">+</button>
+      </div>
+      <button class="remove" (click)="cartService.removeFromCart(item.product.productId)">🗑️</button>
+    </div>
+
+    <div class="cart-footer">
+      <p><strong>Total: {{ cartService.getTotal() }} RSD</strong></p>
+      <button class="checkout" (click)="checkout()">Placanje</button>
+      <button class="continue" (click)="close()">Nastavite sa kupovinom</button>
+    </div>
+  </div>
+</div>
+

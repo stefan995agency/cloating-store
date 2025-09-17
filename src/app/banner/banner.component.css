@@ -1,0 +1,22 @@
+
+
+.banner-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: white;
+}
+
+.banner-button {
+  margin-top: 1rem;
+  padding: 0.75rem 1.5rem;
+  background-color: #a19c87;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: opacity 0.2s;
+}
+
+.banner-button:hover {
+  opacity: 0.8;
+}

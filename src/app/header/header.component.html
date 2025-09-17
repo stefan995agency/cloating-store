@@ -1,0 +1,38 @@
+<header class="main-header">
+  <div class="logo">
+    <a routerLink="/">MyApp</a>
+  </div>
+
+  <div class="search-container">
+    <input
+      type="text"
+      class="search-input"
+      placeholder="Potrazite proizvod..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearchChange()"
+    />
+  </div>
+
+  <nav class="main-nav">
+    <ul>
+      <li><a routerLink="/">Home</a></li>
+      <li><a routerLink="/about">O nama</a></li>
+      <li><a routerLink="/contact">Kontakt</a></li>
+    </ul>
+  </nav>
+
+  <div class="icons-container">
+    <button class="icon-button" aria-label="Cart">
+      <span class="material-icons" (click)="openCart()">shopping_cart</span>
+    </button>
+    <div class="profile-container">
+      <button mat-icon-button (click)="onProfileButton()">
+        <mat-icon>account_circle</mat-icon>
+      </button>
+      <ng-container *ngIf="showProfileDropdown">
+        <app-profile-card></app-profile-card>
+      </ng-container>
+    </div>
+
+  </div>
+</header>
